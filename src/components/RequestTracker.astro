@@ -1,0 +1,397 @@
+---
+import type { Broker, RequestStatus } from '@/lib/types';
+import { getBrokersFile } from '@/lib/adapters';
+import { CATEGORY_LABELS, EVIDENCE_CLASS, EVIDENCE_LABELS, EVIDENCE_MARK, STATUS_META, STATUS_ORDER } from '@/lib/labels';
+import { formatDate } from '@/lib/format';
+import ToggleSwitch from './ToggleSwitch.astro';
+import EmptyState from './EmptyState.astro';
+import ModalDrawer from './ModalDrawer.astro';
+
+const file = getBrokersFile();
+const brokers = file.brokers;
+
+// Default view: most recently updated first.
+const initial = [...brokers].sort((a, b) => b.updated.localeCompare(a.updated));
+
+type FilterId = 'all' | RequestStatus;
+const counts: Record<FilterId, number> = {
+  all: brokers.length,
+  removed: 0,
+  in_progress: 0,
+  awaiting: 0,
+  not_found: 0,
+};
+for (const broker of brokers) counts[broker.status] += 1;
+
+const filters: { id: FilterId; label: string }[] = [
+  { id: 'all', label: 'All' },
+  ...STATUS_ORDER.map((status) => ({ id: status as FilterId, label: STATUS_META[status].label })),
+];
+---
+
+<section class="section-y" id="requests" aria-labelledby="requests-title">
+  <div class="container-x">
+    <div class="mb-8 flex max-w-none flex-col gap-5 md:flex-row md:items-end md:justify-between" data-reveal>
+      <div class="max-w-[640px]">
+        <p class="micro mb-3">03 <span class="sep">/</span> Requests</p>
+        <h2 class="h2 mb-3" id="requests-title">Broker &amp; request tracker</h2>
+        <p class="text-base leading-relaxed text-muted">
+          Every listing found, the path it takes, and where it stands. Request states are simulated demo data;
+          broker names are public data brokers.
+        </p>
+      </div>
+
+      <button
+        class="btn btn-primary self-start md:self-auto"
+        type="button"
+        data-drawer-open
+        aria-haspopup="dialog"
+        aria-controls="custom-removal-drawer"
+      >
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        New custom removal
+      </button>
+    </div>
+
+    <div class="card overflow-hidden p-0" data-tracker>
+      <!-- Toolbar -->
+      <div class="border-b border-line p-5">
+        <div class="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by status" data-filter-group>
+            {
+              filters.map((filter) => (
+                <button
+                  class:list={['pill-filter', filter.id === 'all' && 'is-active']}
+                  type="button"
+                  data-filter={filter.id}
+                  aria-pressed={filter.id === 'all' ? 'true' : 'false'}
+                >
+                  {filter.label}
+                  <span class="count" data-filter-count={filter.id}>
+                    {counts[filter.id]}
+                  </span>
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5" />
+                <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <input
+                class="input search-input"
+                type="search"
+                placeholder="Search brokers or categories…"
+                aria-label="Search brokers"
+                autocomplete="off"
+                data-search
+              />
+            </div>
+
+            <select class="select sort-select" aria-label="Sort requests" data-sort>
+              <option value="updated">Sort: Last updated</option>
+              <option value="broker">Sort: Broker A–Z</option>
+              <option value="status">Sort: Status</option>
+              <option value="category">Sort: Category</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table region -->
+      <div data-table-region class="relative">
+        <div class="table-wrap rounded-none border-0 shadow-none">
+          <table class="table-base tracker-table" style="min-width: 820px">
+            <thead>
+              <tr>
+                <th scope="col">Broker</th>
+                <th scope="col">Category</th>
+                <th scope="col">Coverage</th>
+                <th scope="col">Status</th>
+                <th scope="col">Updated</th>
+                <th scope="col">Evidence</th>
+              </tr>
+            </thead>
+            <tbody data-rows>
+              {
+                initial.map((broker) => (
+                  <tr data-broker-row data-id={broker.id}>
+                    <td>
+                      <button
+                        class="row-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls={`detail-${broker.id}`}
+                        data-row-toggle
+                      >
+                        <svg class="row-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span class="font-medium text-ink">{broker.broker}</span>
+                      </button>
+                    </td>
+                    <td>{CATEGORY_LABELS[broker.category]}</td>
+                    <td>{broker.coverage === 'automated' ? 'Automated' : broker.coverage === 'custom' ? 'Custom' : 'Not covered'}</td>
+                    <td>
+                      <span class:list={['chip', STATUS_META[broker.status].chip]}>{STATUS_META[broker.status].label}</span>
+                    </td>
+                    <td class="whitespace-nowrap font-mono text-[12.5px]">{formatDate(broker.updated)}</td>
+                    <td>
+                      <span class:list={['tag', EVIDENCE_CLASS[broker.evidenceStatus]]}>
+                        <i aria-hidden="true">{EVIDENCE_MARK[broker.evidenceStatus]}</i>
+                        <span>{EVIDENCE_LABELS[broker.evidenceStatus]}</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="detail-row" id={`detail-${broker.id}`} data-detail-row data-detail-for={broker.id} hidden>
+                    <td colspan="6">
+                      <div class="detail-body">
+                        <p class="text-sm leading-relaxed text-ink">{broker.note ?? 'No additional notes.'}</p>
+                        <p class="mt-1.5 font-mono text-[11.5px] text-faint">
+                          {broker.origin === 'custom_removal' ? 'Custom removal request' : 'Registry listing'} · as of {broker.asOf} · evidence: {EVIDENCE_LABELS[broker.evidenceStatus]}
+                        </p>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Loading skeleton (demo) -->
+        <div class="skeleton-rows" data-skeleton-rows hidden aria-hidden="true">
+          {
+            Array.from({ length: 5 }).map(() => (
+              <div class="skeleton-row">
+                <span class="skeleton h-3.5 w-2/5" />
+                <span class="skeleton h-3.5 w-24" />
+                <span class="skeleton h-3.5 w-20" />
+                <span class="skeleton h-5 w-24 !rounded-full" />
+                <span class="skeleton h-3.5 w-24" />
+                <span class="skeleton h-5 w-28 !rounded-full" />
+              </div>
+            ))
+          }
+        </div>
+
+        <EmptyState
+          title="No requests match these filters"
+          message="Try a different search term, or clear the filters to see every listing."
+          actionLabel="Clear filters"
+          hidden
+        />
+      </div>
+
+      <!-- Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-subtle px-5 py-3.5">
+        <p class="text-[13px] text-muted" data-summary aria-live="polite">
+          Showing {initial.length} of {brokers.length} requests
+        </p>
+        <p class="text-[12.5px] text-faint">Demo state · stored in this browser session only</p>
+      </div>
+    </div>
+
+    <!-- Preferences / notifications -->
+    <div class="mt-8 grid gap-6 lg:grid-cols-2">
+      <div class="card p-6" data-reveal>
+        <p class="micro mb-1">Preferences</p>
+        <h3 class="h3 mb-2">Notifications</h3>
+        <div class="divide-y divide-line">
+          <ToggleSwitch
+            id="pref-removals"
+            label="Removal confirmations"
+            description="Tell me when a broker confirms a listing is gone."
+            checked
+            dataAction="notify-removal"
+          />
+          <ToggleSwitch
+            id="pref-relisting"
+            label="Re-listing alerts"
+            description="Tell me when a removed listing reappears."
+            checked
+            dataAction="notify-relisting"
+          />
+          <ToggleSwitch
+            id="pref-digest"
+            label="Quiet weekly digest"
+            description="One summary a week. No individual emails."
+            dataAction="notify-digest"
+          />
+        </div>
+      </div>
+
+      <div class="card p-6" data-reveal>
+        <p class="micro mb-1">Interface</p>
+        <h3 class="h3 mb-2">Demo controls</h3>
+        <div class="divide-y divide-line">
+          <ToggleSwitch
+            id="demo-skeleton"
+            label="Simulate loading state"
+            description="Shows the skeleton rows for the tracker so the loading state can be inspected."
+            dataAction="demo-skeleton"
+          />
+          <ToggleSwitch
+            id="demo-compact"
+            label="Compact rows"
+            description="Tightens row spacing for long lists."
+            dataAction="demo-compact"
+          />
+        </div>
+        <p class="mt-4 text-[12.5px] leading-relaxed text-faint">
+          These switches are local to the demo. Nothing is sent anywhere.
+        </p>
+      </div>
+    </div>
+
+    <ModalDrawer />
+  </div>
+</section>
+
+<script>
+  import '@/scripts/tracker';
+</script>
+
+<style>
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-box svg {
+    position: absolute;
+    left: 12px;
+    color: var(--ink-3);
+    pointer-events: none;
+  }
+
+  .search-input {
+    padding-left: 34px;
+    min-width: 240px;
+    border-radius: 999px;
+  }
+
+  .sort-select {
+    border-radius: 999px;
+    min-width: 180px;
+  }
+
+  .skeleton-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .skeleton-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--bg);
+  }
+
+  /* Rows are rebuilt by src/scripts/tracker.ts, so their styles must be global. */
+  :global(.row-toggle) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    font-size: var(--text-small);
+    color: var(--ink);
+  }
+
+  :global(.row-label) {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  :global(.row-toggle:hover) .row-label {
+    color: var(--indigo-600);
+  }
+
+  :global(.row-chevron) {
+    flex-shrink: 0;
+    color: var(--ink-3);
+    transition: transform var(--dur-reveal) var(--ease-standard);
+  }
+
+  :global(.row-toggle[aria-expanded='true']) .row-chevron {
+    transform: rotate(90deg);
+  }
+
+  :global(.cell-date) {
+    white-space: nowrap;
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+
+  :global(.table-base tbody tr.detail-row) {
+    background: transparent;
+  }
+
+  :global(.table-base tbody tr.detail-row:hover) {
+    background: transparent;
+  }
+
+  :global(.detail-row td) {
+    background: var(--bg-subtle);
+    padding-top: 12px;
+    padding-bottom: 14px;
+  }
+
+  :global(.detail-body) {
+    padding-left: 22px;
+    border-left: 2px solid var(--border-strong);
+  }
+
+  :global(.detail-row:not([hidden]) .detail-body) {
+    animation: detail-in var(--dur-reveal) var(--ease-standard) both;
+  }
+
+  :global(.detail-note) {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  :global(.detail-meta) {
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+
+  /* Compact demo mode: tighten row rhythm. */
+  :global(.tracker-table.is-compact td) {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  :global(.tracker-table.is-compact th) {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  @media (max-width: 640px) {
+    .search-input {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .sort-select {
+      width: 100%;
+    }
+  }
+</style>
