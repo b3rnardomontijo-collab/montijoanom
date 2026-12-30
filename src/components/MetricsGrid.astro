@@ -1,0 +1,15 @@
+---
+import type { Metric } from '@/lib/types';
+import MetricCard from './MetricCard.astro';
+
+interface Props {
+  metrics: Metric[];
+  class?: string;
+}
+
+const { metrics, class: className } = Astro.props;
+---
+
+<div class:list={['grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4', className]} data-stagger>
+  {metrics.map((metric, index) => <MetricCard metric={metric} index={index} />)}
+</div>

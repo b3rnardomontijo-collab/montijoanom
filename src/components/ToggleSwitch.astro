@@ -1,0 +1,34 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  description?: string;
+  checked?: boolean;
+  name?: string;
+  /** Optional hook consumed by page scripts. */
+  dataAction?: string;
+}
+
+const { id, label, description, checked = false, name, dataAction } = Astro.props;
+---
+
+<div class="flex items-start justify-between gap-6 py-3.5">
+  <div class="min-w-0">
+    <label class="field-label block cursor-pointer" for={id}>{label}</label>
+    {description && <p class="mt-0.5 text-[13px] leading-relaxed text-muted">{description}</p>}
+  </div>
+
+  <label class="switch mt-0.5" for={id}>
+    <input
+      id={id}
+      name={name ?? id}
+      type="checkbox"
+      role="switch"
+      checked={checked}
+      data-toggle
+      data-action={dataAction}
+    />
+    <span class="switch-track" aria-hidden="true"></span>
+    <span class="switch-knob" aria-hidden="true"></span>
+  </label>
+</div>

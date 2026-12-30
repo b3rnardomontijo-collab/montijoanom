@@ -1,0 +1,60 @@
+---
+import type { Metric } from '@/lib/types';
+import EvidenceTag from './EvidenceTag.astro';
+
+interface Props {
+  metric: Metric;
+  index?: number;
+}
+
+const { metric, index = 0 } = Astro.props;
+const revealDelay = Math.min(index, 2) * 0.15; // 0s / 0.15s / 0.3s
+const fillDelay = index % 2 === 0 ? 0 : 0.15;
+const match = metric.value.match(/^(.*?)([+%])$/);
+const main = match ? match[1] : metric.value;
+const suffix = match ? match[2] : '';
+const longValue = metric.value.length > 9;
+---
+
+<article
+  class:list={[
+    'metric-card card card-interactive accent-top flex min-h-[196px] flex-col items-start gap-2.5',
+    metric.accent === 'violet' && 'accent-violet',
+  ]}
+  data-reveal
+  data-metric-card
+  style={`--reveal-delay:${revealDelay}s;--fill-delay:${fillDelay}s;--fill:${Math.round(metric.progress * 100)}%`}
+>
+  <p class="micro">{metric.label}</p>
+  <p class:list={['metric-value', longValue && 'metric-value-sm']}>
+    {main}{suffix && <span class="text-accent">{suffix}</span>}
+  </p>
+  <p class="text-[13.5px] leading-[1.5] text-muted">{metric.note}</p>
+
+  <div class="mt-auto flex w-full flex-col gap-3 pt-2.5">
+    <div class="flex items-center justify-between gap-2">
+      <EvidenceTag status={metric.evidenceStatus} />
+      <span class="font-mono text-[11px] text-faint">as of {metric.asOf}</span>
+    </div>
+    <div class="progress" aria-hidden="true">
+      <span class="progress-bar" data-fill-bar></span>
+    </div>
+  </div>
+</article>
+
+<style>
+  .metric-value {
+    font-size: 36px;
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .metric-value-sm {
+    font-size: 23px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    padding-block: 9px;
+  }
+</style>

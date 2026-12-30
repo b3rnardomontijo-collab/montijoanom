@@ -1,0 +1,22 @@
+---
+import { site } from '@/config/site';
+
+interface Props {
+  href?: string;
+  showSub?: boolean;
+  sub?: string;
+  ariaLabel?: string;
+}
+
+const { href = '/', showSub = false, sub = 'Privacy, quietly handled', ariaLabel = `${site.name}, home` } = Astro.props;
+---
+
+<a class="brand-link inline-flex items-center gap-2.5 text-ink hover:text-ink" href={href} aria-label={ariaLabel}>
+  <span class="brand-mark" aria-hidden="true"></span>
+  <span class="text-[15px] font-semibold tracking-[-0.01em]">{site.name}</span>
+  {
+    showSub && (
+      <span class="hidden border-l border-line pl-2.5 text-xs leading-tight text-faint sm:inline">{sub}</span>
+    )
+  }
+</a>

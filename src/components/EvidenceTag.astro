@@ -1,0 +1,24 @@
+---
+import type { EvidenceStatus } from '@/lib/types';
+import { EVIDENCE_CLASS, EVIDENCE_LABELS, EVIDENCE_MARK } from '@/lib/labels';
+import { site } from '@/config/site';
+
+interface Props {
+  status: EvidenceStatus;
+  /** Hides the text label and shows only the circled mark + tooltip. */
+  markOnly?: boolean;
+  class?: string;
+}
+
+const { status, markOnly = false, class: className } = Astro.props;
+const legend = site.evidenceLegend.find((item) => item.id === status);
+const label = EVIDENCE_LABELS[status];
+---
+
+<span
+  class:list={['tag', EVIDENCE_CLASS[status], className]}
+  title={legend ? `${label}: ${legend.note}` : label}
+  data-evidence={status}
+>
+  <i aria-hidden="true">{EVIDENCE_MARK[status]}</i>{!markOnly && <span>{label}</span>}
+</span>

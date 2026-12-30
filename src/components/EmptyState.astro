@@ -1,0 +1,63 @@
+---
+interface Props {
+  title: string;
+  message: string;
+  actionLabel?: string;
+  hidden?: boolean;
+  class?: string;
+}
+
+const { title, message, actionLabel, hidden = false, class: className } = Astro.props;
+---
+
+<div
+  class:list={['empty-state flex flex-col items-center gap-1.5 px-6 py-12 text-center', className]}
+  data-empty-state
+  hidden={hidden}
+>
+  <span class="empty-icon" aria-hidden="true"></span>
+  <p class="text-[15px] font-semibold text-ink" data-empty-title>{title}</p>
+  <p class="max-w-sm text-[13.5px] leading-relaxed text-muted" data-empty-message>{message}</p>
+  {
+    actionLabel && (
+      <button class="btn btn-quiet btn-sm mt-3" type="button" data-empty-action>
+        {actionLabel}
+      </button>
+    )
+  }
+</div>
+
+<style>
+  .empty-icon {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    border: 2px solid #c4c9d4;
+  }
+
+  .empty-icon::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 2px;
+    border-radius: 2px;
+    background: #c4c9d4;
+    transform: translate(-50%, -50%);
+  }
+
+  .empty-icon::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2px;
+    height: 8px;
+    border-radius: 2px;
+    background: #c4c9d4;
+    transform: translate(-50%, -50%);
+  }
+</style>
