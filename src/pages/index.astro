@@ -1,0 +1,136 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
+import Hero from '@/components/Hero.astro';
+import TrustStrip from '@/components/TrustStrip.astro';
+import OperatingTimeline from '@/components/OperatingTimeline.astro';
+import ComparisonCards from '@/components/ComparisonCards.astro';
+import PricingSection from '@/components/PricingSection.astro';
+import LimitsSection from '@/components/LimitsSection.astro';
+import FaqAccordion from '@/components/FaqAccordion.astro';
+import Footer from '@/components/Footer.astro';
+import { sources } from '@/config/sources';
+import {
+  getComparisonFile,
+  getFaqFile,
+  getLimitationsFile,
+  getPricingFile,
+  getWorkflow,
+  getWorkflowFile,
+} from '@/lib/adapters';
+
+const workflow = getWorkflow();
+const workflowMeta = getWorkflowFile().meta;
+const comparison = getComparisonFile();
+const pricing = getPricingFile();
+const limitations = getLimitationsFile().limitations;
+const faq = getFaqFile().faq;
+---
+
+<BaseLayout>
+  <SiteHeader />
+
+  <main id="main">
+    <Hero />
+    <TrustStrip />
+
+    <!-- How it works -->
+    <section class="section-y" id="how-it-works" aria-labelledby="how-title">
+      <div class="container-x">
+        <div class="mb-12 max-w-[700px]" data-reveal>
+          <p class="micro mb-3">01 <span class="sep">/</span> How it works</p>
+          <h2 class="h2 mb-4" id="how-title">Six steps from consent to a recurring loop.</h2>
+          <p class="text-[17px] leading-relaxed text-muted">
+            You authorize once. Discovery matches your identifiers against a broker registry, requests go out through
+            each broker's required channel, and a re-scan decides whether a listing is really gone. The loop then keeps
+            watching for re-listings.
+          </p>
+        </div>
+
+        <div class="max-w-[860px]">
+          <OperatingTimeline steps={workflow} />
+        </div>
+
+        <p class="mt-8 max-w-[72ch] text-[12.5px] leading-relaxed text-faint">{workflowMeta.note}</p>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="section-y border-y border-line bg-subtle" id="compare" aria-labelledby="compare-title">
+      <div class="container-x">
+        <div class="mb-12 max-w-[700px]" data-reveal>
+          <p class="micro mb-3">02 <span class="sep">/</span> Compare</p>
+          <h2 class="h2 mb-4" id="compare-title">Two models, side by side.</h2>
+          <p class="text-[17px] leading-relaxed text-muted">
+            Incogni leads with automation and a registry-wide sweep. DeleteMe leads with human advisors and scan-first
+            reporting. Neither is strictly better — the trade-offs are what matter.
+          </p>
+        </div>
+
+        <ComparisonCards sides={comparison.sides} matrix={comparison.matrix} />
+
+        <p class="mt-6 max-w-[72ch] text-[12.5px] leading-relaxed text-faint">{comparison.meta.note}</p>
+      </div>
+    </section>
+
+    <PricingSection pricing={pricing} />
+
+    <LimitsSection
+      limitations={limitations}
+      id="limits"
+      eyebrow="Transparency"
+      title="What this model does not claim"
+      lede="No service removes everything, and none of them is instant. These are the limits worth knowing before you compare plans — each one is tagged by how confident the public evidence is."
+    />
+
+    <!-- FAQ -->
+    <section class="section-y pt-0" id="faq" aria-labelledby="faq-title">
+      <div class="container-x">
+        <div class="mx-auto max-w-[780px]">
+          <div class="mb-10 max-w-[620px]" data-reveal>
+            <p class="micro mb-3">Questions</p>
+            <h2 class="h2 mb-4" id="faq-title">Answers before you commit.</h2>
+            <p class="text-[17px] leading-relaxed text-muted">
+              Short, direct answers about what the service does, how long it takes, and what it costs.
+            </p>
+          </div>
+
+          <FaqAccordion items={faq} />
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="pb-[var(--space-section)]" aria-labelledby="cta-title">
+      <div class="container-x">
+        <div class="cta-band card overflow-hidden px-6 py-12 text-center sm:px-12 sm:py-16" data-reveal>
+          <p class="micro mb-3">Open the dashboard</p>
+          <h2 class="h2 mx-auto mb-4 max-w-[560px]" id="cta-title">Watch the loop run, step by step.</h2>
+          <p class="mx-auto mb-8 max-w-[560px] text-base leading-relaxed text-muted">
+            The dashboard reconstructs the operating timeline, a broker and request tracker, and the logical
+            architecture — every figure carries its evidence level and date.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a class="btn btn-primary" href="/dashboard">Open dashboard</a>
+            <a class="btn btn-quiet" href="/dashboard#architecture">See the architecture</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer sources={sources} />
+</BaseLayout>
+
+<script>
+  import '@/scripts/pricing';
+</script>
+
+<style>
+  .cta-band {
+    background:
+      radial-gradient(120% 140% at 50% 0%, rgba(124, 58, 237, 0.09), rgba(79, 70, 229, 0.04) 42%, transparent 70%),
+      var(--bg);
+    border-color: var(--border);
+  }
+</style>

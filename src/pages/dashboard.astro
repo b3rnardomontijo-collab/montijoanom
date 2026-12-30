@@ -1,0 +1,130 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DashboardHeader from '@/components/DashboardHeader.astro';
+import MetricsGrid from '@/components/MetricsGrid.astro';
+import OperatingTimeline from '@/components/OperatingTimeline.astro';
+import RequestTracker from '@/components/RequestTracker.astro';
+import ArchitectureDiagram from '@/components/ArchitectureDiagram.astro';
+import LimitsSection from '@/components/LimitsSection.astro';
+import Footer from '@/components/Footer.astro';
+import { site } from '@/config/site';
+import { sources } from '@/config/sources';
+import {
+  getArchitectureFile,
+  getLimitationsFile,
+  getMetricsFile,
+  getWorkflow,
+  getWorkflowFile,
+} from '@/lib/adapters';
+
+const metricsFile = getMetricsFile();
+const workflow = getWorkflow();
+const workflowMeta = getWorkflowFile().meta;
+const architecture = getArchitectureFile();
+const limitations = getLimitationsFile().limitations;
+
+const description = `${site.dashboard.title} — ${site.dashboard.subtitle} An interactive, evidence-tagged reconstruction of the Incogni dashboard.`;
+---
+
+<BaseLayout
+  title={`${site.dashboard.title} · ${site.name}`}
+  description={description}
+  path="/dashboard"
+  noindex
+>
+  <DashboardHeader />
+
+  <main id="main">
+    <!-- 01 · Overview -->
+    <section class="section-y" id="overview" aria-labelledby="overview-title">
+      <div class="container-x">
+        <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between" data-reveal>
+          <div class="max-w-[640px]">
+            <p class="micro mb-3">01 <span class="sep">/</span> Overview</p>
+            <h2 class="h2 mb-3" id="overview-title">Protection at a glance</h2>
+            <p class="text-base leading-relaxed text-muted">
+              Four figures that frame the service. Each carries its evidence level and the period it was recorded for.
+            </p>
+          </div>
+
+          <span class="chip chip-neutral self-start md:self-auto">
+            <span class="dot dot-idle" aria-hidden="true"></span>
+            Snapshot {metricsFile.meta.asOf}
+          </span>
+        </div>
+
+        <MetricsGrid metrics={metricsFile.metrics} />
+
+        <p class="mt-6 max-w-[72ch] text-[12.5px] leading-relaxed text-faint">{metricsFile.meta.note}</p>
+      </div>
+    </section>
+
+    <!-- 02 · Operating timeline -->
+    <section class="section-y border-y border-line bg-subtle" id="timeline" aria-labelledby="timeline-title">
+      <div class="container-x">
+        <div class="mb-10 max-w-[680px]" data-reveal>
+          <p class="micro mb-3">02 <span class="sep">/</span> Timeline</p>
+          <h2 class="h2 mb-3" id="timeline-title">The operating timeline</h2>
+          <p class="text-base leading-relaxed text-muted">
+            Six steps from consent to a recurring loop. Expand any step to read what happens, how long it takes, and
+            how confident the public evidence is.
+          </p>
+        </div>
+
+        <div class="max-w-[860px]">
+          <OperatingTimeline steps={workflow} />
+        </div>
+
+        <p class="mt-8 max-w-[72ch] text-[12.5px] leading-relaxed text-faint">{workflowMeta.note}</p>
+      </div>
+    </section>
+
+    <!-- 03 · Broker & request tracker (includes preferences, demo controls, custom removal drawer) -->
+    <RequestTracker />
+
+    <!-- 04 · Architecture -->
+    <section class="section-y border-t border-line" id="architecture" aria-labelledby="architecture-title">
+      <div class="container-x">
+        <div class="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+          <div class="max-w-[680px]">
+            <p class="micro mb-3">04 <span class="sep">/</span> Architecture</p>
+            <h2 class="h2 mb-3" id="architecture-title">Five layers, one loop</h2>
+            <p class="text-base leading-relaxed text-muted">
+              A logical model of how authorization, discovery, dispatch, and verification fit together. Arrows on the
+              right show what flows back up: verification feeds the dashboard and the watch list.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5" aria-label="Evidence legend">
+            {
+              site.evidenceLegend.map((item) => (
+                <span class:list={['tag', `tag-${item.mark.toLowerCase()}`]} title={item.note}>
+                  <i aria-hidden="true">{item.mark}</i>
+                  <span>{item.label}</span>
+                </span>
+              ))
+            }
+          </div>
+        </div>
+
+        <ArchitectureDiagram layers={architecture.layers} />
+
+        <div class="mt-6 flex flex-col gap-1.5">
+          <p class="max-w-[72ch] text-[12.5px] leading-relaxed text-faint">{architecture.meta.note}</p>
+          <p class="font-mono text-[11.5px] text-faint">Source: {architecture.meta.source} · as of {architecture.meta.asOf}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Transparency -->
+    <LimitsSection
+      limitations={limitations}
+      id="limits"
+      eyebrow="05 / Transparency"
+      title="What this model does not claim"
+      lede="A dashboard is only useful if it is honest about its edges. These are the limits of the service being reconstructed, each tagged by how strong the public evidence is."
+    />
+  </main>
+
+  <Footer sources={sources} />
+</BaseLayout>
