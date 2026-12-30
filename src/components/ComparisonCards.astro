@@ -1,0 +1,97 @@
+---
+import type { ComparisonRow, ComparisonSide } from '@/lib/types';
+import EvidenceTag from './EvidenceTag.astro';
+
+interface Props {
+  sides: ComparisonSide[];
+  matrix?: ComparisonRow[];
+}
+
+const { sides, matrix } = Astro.props;
+---
+
+<div class="grid gap-6 lg:grid-cols-2" data-stagger>
+  {
+    sides.map((side) => (
+      <article
+        class:list={['card accent-top versus-card p-7', side.id === 'deleteme' && 'accent-violet']}
+        data-reveal
+      >
+        <p class="micro">{side.kicker}</p>
+        <h3 class="mt-1.5 mb-3 text-2xl font-semibold tracking-[-0.02em]">{side.title}</h3>
+        <p class="mb-5 text-[15px] leading-relaxed text-muted">{side.summary}</p>
+
+        <ul class="versus-list">
+          {side.points.map((point) => (
+            <li>
+              <span class="vs-label">{point.label}</span>
+              <div class="vs-value">
+                <span>{point.value}</span> <EvidenceTag status={point.evidenceStatus} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))
+  }
+</div>
+
+{
+  matrix && matrix.length > 0 && (
+    <div class="table-wrap mt-6" data-reveal>
+      <table class="table-base" style="min-width: 720px">
+        <thead>
+          <tr>
+            <th scope="col">Dimension</th>
+            <th scope="col">Incogni model</th>
+            <th scope="col">DeleteMe model</th>
+          </tr>
+        </thead>
+        <tbody>
+          {matrix.map((row) => (
+            <tr>
+              <td class="font-semibold whitespace-nowrap">{row.label}</td>
+              <td>
+                {row.incogni} <EvidenceTag status={row.incogniEvidence} />
+              </td>
+              <td>
+                {row.deleteme} <EvidenceTag status={row.deletemeEvidence} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+<style>
+  .versus-list li {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .vs-label {
+    padding-top: 2px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .vs-value {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  @media (max-width: 640px) {
+    .versus-list li {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+</style>

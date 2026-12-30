@@ -1,0 +1,219 @@
+---
+import type { WorkflowStep } from '@/lib/types';
+import EvidenceTag from './EvidenceTag.astro';
+
+interface Props {
+  steps: WorkflowStep[];
+}
+
+const { steps } = Astro.props;
+---
+
+<ol class="timeline" data-timeline data-stagger>
+  <li class="tl-rail" aria-hidden="true" role="presentation">
+    <span class="tl-rail-fill"></span>
+  </li>
+
+  {
+    steps.map((step, index) => (
+      <li class:list={['tl-step accordion-item', index === 0 && 'is-open']} data-reveal>
+        <span class="tl-dot" aria-hidden="true" />
+        <div class="tl-card card">
+          <button
+            class="tl-trigger accordion-trigger"
+            type="button"
+            aria-expanded={index === 0 ? 'true' : 'false'}
+            aria-controls={`step-${step.id}`}
+            data-accordion-trigger
+          >
+            <span class="tl-num" aria-hidden="true">{step.index}</span>
+            <span class="tl-title h3">{step.title}</span>
+            <span class="chip tl-chip">{step.timing}</span>
+            <svg class="chevron tl-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="accordion-panel" id={`step-${step.id}`}>
+            <div>
+              <div class="tl-body">
+                <p class="tl-summary">{step.summary}</p>
+                <p class="tl-detail">{step.detail}</p>
+                <div class="tl-meta">
+                  <span class="chip chip-neutral">
+                    <span class="dot dot-idle" aria-hidden="true" />
+                    {step.badge}
+                  </span>
+                  <EvidenceTag status={step.evidence} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-left: 40px;
+  }
+
+  .tl-rail {
+    position: absolute;
+    left: 11px;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    padding: 0;
+    border-radius: 2px;
+    background: var(--border);
+    overflow: hidden;
+  }
+
+  .tl-rail-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, var(--indigo), var(--violet));
+    transform-origin: top;
+    transform: scaleY(1);
+    transition: transform var(--dur-progress) var(--ease-progress);
+  }
+
+  :global(html.has-js) .timeline:not(.is-active) .tl-rail-fill {
+    transform: scaleY(0);
+  }
+
+  .tl-step {
+    position: relative;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -40px;
+    top: 22px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 0 0 5px var(--bg);
+  }
+
+  .tl-dot::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border-strong);
+    transition: background-color var(--dur-micro) var(--ease-standard);
+  }
+
+  .tl-step.is-open .tl-dot::after {
+    background: linear-gradient(135deg, var(--indigo), var(--violet));
+  }
+
+  .tl-card {
+    padding: 18px 24px;
+  }
+
+  .tl-trigger {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+  }
+
+  .tl-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--indigo);
+    background: var(--indigo-50);
+    border-radius: 6px;
+    padding: 2px 7px;
+  }
+
+  .tl-title {
+    margin-right: auto;
+  }
+
+  .tl-chevron {
+    flex-shrink: 0;
+    color: var(--ink-3);
+  }
+
+  .tl-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 14px;
+  }
+
+  .tl-summary {
+    max-width: 72ch;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .tl-detail {
+    max-width: 72ch;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .tl-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  @media (max-width: 640px) {
+    .timeline {
+      padding-left: 30px;
+    }
+
+    .tl-rail {
+      left: 8px;
+    }
+
+    .tl-dot {
+      left: -30px;
+      top: 22px;
+      width: 18px;
+      height: 18px;
+    }
+
+    .tl-dot::after {
+      width: 8px;
+      height: 8px;
+    }
+
+    .tl-card {
+      padding: 16px 18px;
+    }
+
+    .tl-chip {
+      order: 4;
+    }
+  }
+</style>

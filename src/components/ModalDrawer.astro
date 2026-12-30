@@ -1,0 +1,92 @@
+---
+import { CATEGORY_LABELS, CATEGORY_ORDER } from '@/lib/labels';
+---
+
+<div class="drawer-root" id="custom-removal-drawer" data-drawer hidden aria-hidden="true">
+  <div class="drawer-backdrop" data-drawer-close></div>
+
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" data-drawer-panel>
+    <div class="drawer-head">
+      <div>
+        <p class="micro mb-1.5">Custom removal</p>
+        <h2 class="h2 text-[22px]" id="drawer-title">Request a custom removal</h2>
+        <p class="mt-1.5 text-[13.5px] leading-relaxed text-muted">
+          For sites and brokers outside the automated registry. A privacy specialist reviews each request.
+        </p>
+      </div>
+      <button class="icon-btn" type="button" aria-label="Close drawer" data-drawer-close>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <form class="drawer-body" id="custom-removal-form" novalidate data-removal-form>
+      <div class="field" data-field="broker">
+        <label class="field-label" for="cr-broker">Site or broker name</label>
+        <input
+          class="input"
+          id="cr-broker"
+          name="broker"
+          type="text"
+          autocomplete="off"
+          maxlength="80"
+          placeholder="e.g. ExamplePeopleSearch"
+          aria-describedby="cr-broker-error"
+          required
+        />
+        <p class="field-error" id="cr-broker-error" data-error="broker" hidden></p>
+      </div>
+
+      <div class="field" data-field="website">
+        <label class="field-label" for="cr-website">Web address <span class="font-normal text-faint">(optional)</span></label>
+        <input
+          class="input"
+          id="cr-website"
+          name="website"
+          type="text"
+          inputmode="url"
+          autocomplete="off"
+          placeholder="example.com"
+          aria-describedby="cr-website-error"
+        />
+        <p class="field-error" id="cr-website-error" data-error="website" hidden></p>
+      </div>
+
+      <div class="field" data-field="category">
+        <label class="field-label" for="cr-category">Category</label>
+        <select class="select" id="cr-category" name="category" aria-describedby="cr-category-error">
+          {CATEGORY_ORDER.map((category) => <option value={category}>{CATEGORY_LABELS[category]}</option>)}
+        </select>
+        <p class="field-error" id="cr-category-error" data-error="category" hidden></p>
+      </div>
+
+      <div class="field" data-field="note">
+        <label class="field-label" for="cr-note">Notes <span class="font-normal text-faint">(optional)</span></label>
+        <textarea
+          class="textarea"
+          id="cr-note"
+          name="note"
+          rows="3"
+          maxlength="240"
+          placeholder="What did you find, and where?"
+          aria-describedby="cr-note-error cr-note-count"
+        ></textarea>
+        <div class="flex items-center justify-between gap-3">
+          <p class="field-error" data-error="note" id="cr-note-error" hidden></p>
+          <p class="field-hint ml-auto font-mono" id="cr-note-count" data-note-count>0/240</p>
+        </div>
+      </div>
+
+      <p class="rounded-xl border border-line bg-subtle p-4 text-[12.5px] leading-relaxed text-muted">
+        Custom requests are reviewed by a privacy specialist and are included on Unlimited tiers. This demo adds the
+        request to your local table only — nothing leaves this browser.
+      </p>
+    </form>
+
+    <div class="drawer-foot">
+      <button class="btn btn-quiet" type="button" data-drawer-close>Cancel</button>
+      <button class="btn btn-primary" type="submit" form="custom-removal-form">Submit request</button>
+    </div>
+  </aside>
+</div>
