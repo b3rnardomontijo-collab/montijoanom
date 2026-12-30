@@ -1,10 +1,20 @@
 {
-  // Static build output served as Worker assets (preview + Cloudflare deployment).
+  // Static Astro build served as Worker assets, plus the account API in src/worker.ts.
+  // Preview and Publish provision the D1 database bound as DB.
   "name": "montijoanom",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-09-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "montijoanom-accounts"
+    }
+  ]
 }
