@@ -1,0 +1,860 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
+import Footer from '@/components/Footer.astro';
+import { sources } from '@/config/sources';
+
+const title = 'Your removal workspace · montijoanom';
+const description =
+  'Create an account, add the details data brokers might hold about you, build a broker-by-broker removal plan and track every request you send.';
+---
+
+<BaseLayout title={title} description={description} path="/account" noindex>
+  <SiteHeader />
+
+  <main id="main">
+    <div class="container-x">
+      <header class="acct-head">
+        <p class="micro mb-3">Account <span class="sep">/</span> Removal workspace</p>
+        <h1 class="h1 mb-3">Your removal workspace</h1>
+        <p class="acct-lede">
+          Add the details data brokers might hold about you, build a broker-by-broker plan, and keep track of every
+          request you send. Brokers only delete data when they process a request — this workspace helps you send and
+          follow up; it does not send anything automatically.
+        </p>
+      </header>
+
+      <!-- Loading state -->
+      <p class="acct-loading" data-loading aria-live="polite">Checking your session…</p>
+
+      <!-- ============================ Signed out ============================ -->
+      <section class="acct-auth" data-auth-view hidden aria-label="Account access">
+        <div class="acct-auth-grid">
+          <div class="card acct-auth-card p-6 sm:p-7">
+            <div class="acct-tabs" role="group" aria-label="Account mode">
+              <button class="acct-tab is-active" type="button" data-auth-tab="register" aria-pressed="true">Create account</button>
+              <button class="acct-tab" type="button" data-auth-tab="login" aria-pressed="false">Sign in</button>
+            </div>
+
+            <h2 class="acct-auth-title h3" data-auth-title>Create your workspace</h2>
+            <p class="acct-auth-sub body-sm" data-auth-sub>
+              One account per email. You can delete it and everything in it at any time.
+            </p>
+
+            <form class="acct-auth-form" data-auth-form novalidate>
+              <div class="field" data-field="email">
+                <label class="field-label" for="acct-email">Email</label>
+                <input
+                  class="input"
+                  id="acct-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+
+              <div class="field" data-field="password">
+                <label class="field-label" for="acct-password">Password</label>
+                <input
+                  class="input"
+                  id="acct-password"
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  placeholder="At least 8 characters"
+                  aria-describedby="acct-password-hint"
+                  required
+                />
+                <p class="field-hint" id="acct-password-hint" data-password-hint>
+                  At least 8 characters. Use one you do not use anywhere else.
+                </p>
+              </div>
+
+              <p class="field-error" data-auth-error role="alert" hidden></p>
+
+              <button class="btn btn-primary btn-block" type="submit" data-auth-submit>Create account</button>
+            </form>
+
+            <p class="acct-fine">
+              We store your email, a scrambled (hashed) password and only the identifiers you add below. No emails are
+              sent to data brokers from this site.
+            </p>
+          </div>
+
+          <aside class="acct-side" aria-label="How the workspace works">
+            <h2 class="h3 mb-4">How it works</h2>
+            <ol class="acct-how">
+              <li>
+                <span class="acct-how-num" aria-hidden="true">1</span>
+                <div>
+                  <p class="acct-how-title">Add your identifiers</p>
+                  <p class="body-sm">Full name, email addresses, phone numbers, usernames, city or region.</p>
+                </div>
+              </li>
+              <li>
+                <span class="acct-how-num" aria-hidden="true">2</span>
+                <div>
+                  <p class="acct-how-title">Build a removal plan</p>
+                  <p class="body-sm">
+                    One request per broker in the 24-broker registry. Every request starts as “To send”.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="acct-how-num" aria-hidden="true">3</span>
+                <div>
+                  <p class="acct-how-title">Send with your preferred AI, record the result</p>
+                  <p class="body-sm">
+                    Copy the generated prompt into an AI assistant you already use — it finds each broker's official
+                    contact and sends the emails from your own mailbox, or hands you ready-to-send drafts. Then mark
+                    each request Sent, Confirmed removed, No listing found or Needs attention.
+                  </p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="acct-note">
+              <p class="acct-note-title">What this cannot do</p>
+              <p class="body-sm">
+                It cannot sign in to Google, Instagram, shops or any other account of yours, and it cannot force a
+                broker to delete anything. Closing an account on a service you use is something only you can do from
+                inside that service.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============================ Signed in ============================ -->
+      <section class="acct-workspace" data-workspace-view hidden aria-label="Your removal workspace">
+        <div class="card acct-account-bar">
+          <div class="min-w-0">
+            <p class="micro mb-1">Signed in as</p>
+            <p class="truncate text-sm font-medium text-ink" data-account-email></p>
+          </div>
+          <div class="flex shrink-0 flex-wrap items-center gap-2">
+            <a class="btn btn-quiet btn-sm" href="/dashboard">Demo dashboard</a>
+            <button class="btn btn-quiet btn-sm" type="button" data-sign-out>Sign out</button>
+          </div>
+        </div>
+
+        <div class="acct-banner" role="note">
+          <span class="dot dot-warn mt-1.5" aria-hidden="true"></span>
+          <p class="body-sm">
+            <strong class="font-semibold text-ink">Nothing is sent automatically.</strong> Either paste the prompt in
+            step 3 into your preferred AI assistant — it finds each broker's official contact and sends from your own
+            mailbox — or copy each prepared letter into the broker's own opt-out or privacy page yourself. Then record
+            what happened below. Statuses on this page are recorded by you and are not verified by montijoanom.
+          </p>
+        </div>
+
+        <!-- Step 1: identifiers -->
+        <div class="card acct-card">
+          <div class="acct-step-head">
+            <span class="acct-step-num" aria-hidden="true">1</span>
+            <div>
+              <h2 class="h3">What should brokers remove?</h2>
+              <p class="body-sm">
+                Add each detail a broker might use to find you. Old emails or usernames count too, as long as you can
+                still receive mail there or prove they were yours.
+              </p>
+            </div>
+          </div>
+
+          <form class="acct-id-form" data-identifier-form novalidate>
+            <div class="field acct-id-kind">
+              <label class="field-label" for="id-kind">Type</label>
+              <select class="select" id="id-kind" name="kind" data-identifier-kind>
+                <option value="name">Full name</option>
+                <option value="email">Email address</option>
+                <option value="phone">Phone number</option>
+                <option value="username">Username or alias</option>
+                <option value="location">City / region</option>
+              </select>
+            </div>
+            <div class="field acct-id-value">
+              <label class="field-label" for="id-value">Value</label>
+              <input
+                class="input"
+                id="id-value"
+                name="value"
+                type="text"
+                autocomplete="off"
+                maxlength="254"
+                placeholder="e.g. Alex Rivera"
+                data-identifier-value
+              />
+            </div>
+            <button class="btn btn-primary" type="submit" data-identifier-submit>Add</button>
+          </form>
+
+          <p class="field-error acct-inline-error" data-identifier-error role="alert" hidden></p>
+          <ul class="acct-id-list" data-identifier-list aria-live="polite"></ul>
+          <p class="acct-fine" data-identifier-empty>No identifiers yet. Start with your full name.</p>
+        </div>
+
+        <!-- Step 2: plan + tracker -->
+        <div class="card acct-card">
+          <div class="acct-step-head">
+            <span class="acct-step-num" aria-hidden="true">2</span>
+            <div>
+              <h2 class="h3">Your removal plan and tracker</h2>
+              <p class="body-sm">
+                <span data-plan-count>24</span> brokers from the public registry. Build the plan once, then work through
+                it at your own pace.
+              </p>
+            </div>
+          </div>
+
+          <div class="acct-plan-empty" data-plan-empty hidden>
+            <p class="body-sm">
+              Building the plan creates one request per broker, all starting as “To send”, with a prepared letter for
+              each one.
+            </p>
+            <button class="btn btn-primary" type="button" data-build-plan>Build my removal plan</button>
+            <p class="field-error" data-plan-error role="alert" hidden></p>
+          </div>
+
+          <div data-plan-body hidden>
+            <div class="acct-plan-gap" data-plan-gap hidden>
+              <p class="body-sm" data-plan-gap-text></p>
+              <button class="btn btn-quiet btn-sm" type="button" data-plan-gap-button>Add missing brokers</button>
+            </div>
+            <div class="acct-stats" data-summary></div>
+            <div class="acct-filters" role="group" aria-label="Filter requests by status" data-plan-filters></div>
+            <ul class="acct-requests" data-request-list></ul>
+            <p class="acct-empty body-sm" data-plan-no-match hidden>No requests with this status yet.</p>
+          </div>
+        </div>
+
+        <!-- Step 3: sending prompt for the user's own AI assistant -->
+        <div class="card acct-card" data-ai-card hidden>
+          <div class="acct-step-head">
+            <span class="acct-step-num" aria-hidden="true">3</span>
+            <div>
+              <h2 class="h3">Send with your preferred AI</h2>
+              <p class="body-sm">
+                One detailed prompt to paste into any AI assistant you already use. It lists every request still marked
+                “To send”, the details to include, and step-by-step instructions for finding each broker's official
+                privacy contact and sending the email from your own mailbox.
+              </p>
+            </div>
+          </div>
+
+          <div class="acct-ai-actions">
+            <button class="btn btn-primary" type="button" data-ai-copy hidden>Copy prompt</button>
+          </div>
+          <p class="body-sm acct-ai-note" data-ai-note aria-live="polite"></p>
+          <pre
+            class="acct-ai-prompt"
+            data-ai-prompt
+            tabindex="0"
+            aria-label="Prompt for your preferred AI assistant"
+            hidden
+          ></pre>
+          <p class="acct-fine" data-ai-after hidden>
+            Your assistant sends from your own email account or hands you ready-to-send drafts — montijoanom never
+            sends anything and cannot connect to your mailbox. When it reports back, set each broker's status above.
+          </p>
+        </div>
+
+        <!-- Danger zone -->
+        <div class="acct-danger">
+          <div class="acct-danger-copy">
+            <h2 class="text-sm font-semibold text-ink">Delete account and all data</h2>
+            <p class="body-sm">
+              Removes your account, identifiers and tracked requests from the database immediately. This cannot be
+              undone.
+            </p>
+          </div>
+          <button class="btn btn-quiet btn-sm acct-danger-btn" type="button" data-delete-toggle aria-expanded="false">
+            Delete account…
+          </button>
+        </div>
+
+        <form class="card acct-danger-form" data-delete-form novalidate hidden>
+          <div class="field">
+            <label class="field-label" for="delete-password">Confirm with your password</label>
+            <input
+              class="input"
+              id="delete-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <p class="field-error" data-delete-error role="alert" hidden></p>
+          <div class="flex flex-wrap gap-2">
+            <button class="btn btn-quiet btn-sm" type="button" data-delete-cancel>Cancel</button>
+            <button class="btn btn-sm acct-danger-solid" type="submit" data-delete-submit>Delete permanently</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <Footer sources={sources} />
+</BaseLayout>
+
+<script>
+  import '@/scripts/account';
+</script>
+
+<style is:global>
+  /* Account workspace — all selectors are prefixed `.acct-` and scoped to /account. */
+  .acct-head {
+    max-width: 760px;
+    padding-top: 48px;
+    padding-bottom: 32px;
+  }
+
+  .acct-lede {
+    max-width: 68ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .acct-loading {
+    padding: 32px 0 64px;
+    font-size: 14px;
+    color: var(--ink-3);
+  }
+
+  .acct-auth,
+  .acct-workspace {
+    padding-bottom: var(--space-section);
+  }
+
+  /* ---------- signed out ---------- */
+  .acct-auth-grid {
+    display: grid;
+    gap: 32px;
+    align-items: start;
+    max-width: 980px;
+  }
+
+  @media (min-width: 900px) {
+    .acct-auth-grid {
+      grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+      gap: 48px;
+    }
+  }
+
+  .acct-auth-card {
+    padding: 28px;
+  }
+
+  .acct-tabs {
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-subtle);
+  }
+
+  .acct-tab {
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    white-space: nowrap;
+    transition: background-color var(--dur-micro) var(--ease-standard),
+      color var(--dur-micro) var(--ease-standard), box-shadow var(--dur-micro) var(--ease-standard);
+  }
+
+  .acct-tab.is-active {
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .acct-auth-title {
+    margin-bottom: 6px;
+  }
+
+  .acct-auth-sub {
+    margin-bottom: 20px;
+  }
+
+  .acct-auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .acct-fine {
+    margin-top: 16px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-3);
+  }
+
+  .acct-side {
+    padding-top: 4px;
+  }
+
+  .acct-how {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .acct-how li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .acct-how-num {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--indigo-50);
+    color: var(--indigo-600);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .acct-how-title {
+    margin-bottom: 2px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .acct-note {
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+  }
+
+  .acct-note-title {
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ---------- workspace ---------- */
+  .acct-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .acct-account-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+  }
+
+  .acct-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--warn-soft);
+  }
+
+  .acct-banner strong {
+    font-weight: 600;
+  }
+
+  .acct-card {
+    padding: 28px;
+  }
+
+  .acct-step-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .acct-step-head .body-sm {
+    max-width: 68ch;
+    margin-top: 2px;
+  }
+
+  .acct-step-num {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--indigo);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .acct-id-form {
+    display: grid;
+    gap: 12px;
+    align-items: end;
+  }
+
+  @media (min-width: 640px) {
+    .acct-id-form {
+      grid-template-columns: 190px minmax(0, 1fr) auto;
+    }
+  }
+
+  .acct-inline-error {
+    margin-top: 10px;
+  }
+
+  .acct-id-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .acct-id-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 6px 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink);
+    max-width: 100%;
+  }
+
+  .acct-id-chip-kind {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .acct-id-chip-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 240px;
+  }
+
+  .acct-id-remove {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bg-subtle);
+    color: var(--ink-2);
+    font-size: 14px;
+    line-height: 1;
+    transition: background-color var(--dur-micro) var(--ease-standard),
+      color var(--dur-micro) var(--ease-standard);
+  }
+
+  .acct-id-remove:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  .acct-plan-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+  }
+
+  .acct-plan-empty .body-sm {
+    max-width: 64ch;
+  }
+
+  .acct-plan-gap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+  }
+
+  .acct-plan-gap .body-sm {
+    max-width: 62ch;
+  }
+
+  .acct-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  @media (min-width: 720px) {
+    .acct-stats {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .acct-stat {
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+  }
+
+  .acct-stat-value {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .acct-stat-label {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--ink-2);
+  }
+
+  .acct-stat.is-accent {
+    border-color: transparent;
+    background: var(--indigo-50);
+  }
+
+  .acct-stat.is-accent .acct-stat-value {
+    color: var(--indigo-600);
+  }
+
+  .acct-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .acct-requests {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .acct-request {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .acct-request-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+  }
+
+  .acct-request-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .acct-request-meta {
+    margin-top: 2px;
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  .acct-request-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .acct-status-select {
+    width: auto;
+    min-width: 190px;
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  .acct-letter {
+    padding: 18px 20px 20px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-subtle);
+  }
+
+  .acct-letter-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .acct-letter-text {
+    margin: 0;
+    padding: 16px;
+    max-height: 320px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .acct-letter .acct-fine {
+    margin-top: 10px;
+  }
+
+  .acct-empty {
+    padding: 18px 0 4px;
+  }
+
+  .acct-ai-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .acct-ai-note {
+    max-width: 68ch;
+  }
+
+  .acct-ai-prompt {
+    margin: 16px 0 0;
+    padding: 18px 20px;
+    max-height: 380px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+    tab-size: 2;
+  }
+
+  .acct-danger {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .acct-danger-copy {
+    max-width: 62ch;
+  }
+
+  .acct-danger-copy .body-sm {
+    margin-top: 2px;
+  }
+
+  .acct-danger-btn:hover {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  .acct-danger-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    max-width: 420px;
+  }
+
+  .acct-danger-solid {
+    border-color: var(--danger);
+    background: var(--danger);
+    color: #fff;
+  }
+
+  .acct-danger-solid:hover {
+    border-color: #8f1c13;
+    background: #8f1c13;
+    color: #fff;
+  }
+
+  .acct-danger-solid[disabled] {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  @media (max-width: 640px) {
+    .acct-head {
+      padding-top: 32px;
+      padding-bottom: 24px;
+    }
+
+    .acct-auth-card,
+    .acct-card {
+      padding: 20px;
+    }
+
+    .acct-status-select {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .acct-request-actions {
+      width: 100%;
+    }
+  }
+</style>
