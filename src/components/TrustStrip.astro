@@ -1,0 +1,33 @@
+---
+import type { EvidenceStatus } from '@/lib/types';
+import EvidenceTag from './EvidenceTag.astro';
+
+interface Stat {
+  value: string;
+  label: string;
+  evidenceStatus: EvidenceStatus;
+}
+
+const stats: Stat[] = [
+  { value: '420+', label: 'brokers in the automated registry', evidenceStatus: 'company_claim' },
+  { value: '~60–90', label: 'days between recurring re-checks', evidenceStatus: 'inferred' },
+  { value: '3,000+', label: 'sites reachable through custom requests', evidenceStatus: 'company_claim' },
+  { value: '30', label: 'day money-back guarantee on every plan', evidenceStatus: 'verified' },
+];
+---
+
+<section class="border-y border-line bg-subtle" id="coverage" aria-label="Coverage at a glance">
+  <div class="container-x py-12 sm:py-14">
+    <div class="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+      {
+        stats.map((stat) => (
+          <div class="flex flex-col items-start gap-1.5" data-reveal>
+            <p class="text-[32px] font-semibold leading-none tracking-[-0.03em] text-ink">{stat.value}</p>
+            <p class="max-w-[26ch] text-sm leading-snug text-muted">{stat.label}</p>
+            <EvidenceTag status={stat.evidenceStatus} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

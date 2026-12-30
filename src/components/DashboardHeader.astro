@@ -1,0 +1,63 @@
+---
+import { site } from '@/config/site';
+import Logo from './Logo.astro';
+
+const { dashboard, name } = site;
+---
+
+<header class="site-header" data-site-header>
+  <div class="container-x flex h-16 items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <Logo href="/" ariaLabel={`${name}, home`} />
+      <span class="hidden items-center gap-2 border-l border-line pl-3 text-xs text-faint sm:inline-flex">
+        Dashboard
+      </span>
+    </div>
+
+    <nav class="nav-scroll hidden lg:flex" aria-label="Dashboard sections" data-nav>
+      {
+        dashboard.nav.map((item) => (
+          <a class="nav-link" href={item.href} data-nav-link>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a class="btn btn-quiet btn-sm" href="/">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M9.5 3.5 5 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      {dashboard.backLabel}
+    </a>
+  </div>
+</header>
+
+<div class="border-b border-line bg-subtle">
+  <div class="container-x pt-10 pb-8 sm:pt-12">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <p class="micro mb-3">Dashboard <span class="sep">/</span> {site.footer.snapshot}</p>
+        <h1 class="h1 mb-3">{dashboard.title}</h1>
+        <p class="text-[17px] leading-relaxed text-muted">{dashboard.subtitle}</p>
+      </div>
+
+      <div class="flex flex-col items-start gap-3 lg:items-end">
+        <span class="chip chip-success" data-status-pill>
+          <span class="dot" aria-hidden="true"></span>
+          {dashboard.statusLabel}
+        </span>
+        <div class="flex flex-wrap gap-1.5" aria-label="Evidence legend">
+          {
+            site.evidenceLegend.map((item) => (
+              <span class:list={['tag', `tag-${item.mark.toLowerCase()}`]} title={item.note}>
+                <i aria-hidden="true">{item.mark}</i>
+                <span>{item.label}</span>
+              </span>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

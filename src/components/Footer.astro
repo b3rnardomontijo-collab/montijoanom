@@ -1,0 +1,73 @@
+---
+import { site } from '@/config/site';
+import Logo from './Logo.astro';
+
+export interface SourceLink {
+  label: string;
+  url: string;
+}
+
+interface Props {
+  sources?: SourceLink[];
+}
+
+const { sources = [] } = Astro.props;
+---
+
+<footer class="border-t border-line bg-subtle pt-14 pb-10">
+  <div class="container-x">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <Logo href="/" showSub={false} />
+        <p class="mt-4 max-w-[42ch] text-sm leading-relaxed text-muted">{site.footer.blurb}</p>
+        <p class="mt-4 font-mono text-[11.5px] text-faint">{site.footer.snapshot}</p>
+      </div>
+
+      {
+        site.footer.columns.map((column) => (
+          <div>
+            <p class="micro mb-3">{column.title}</p>
+            <ul class="flex flex-col gap-2">
+              {column.links.map((link) => (
+                <li>
+                  <a class="text-sm text-muted hover:text-accent-strong" href={link.href}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    {
+      sources.length > 0 && (
+        <div class="mt-12 border-t border-line pt-8" id="sources">
+          <p class="micro mb-3">Sources</p>
+          <ul class="grid gap-x-8 gap-y-2 sm:grid-cols-2">
+            {sources.map((source) => (
+              <li>
+                <a
+                  class="text-[13.5px] leading-snug text-muted hover:text-accent-strong"
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    <div class="mt-10 border-t border-line pt-6">
+      <p class="max-w-[90ch] text-[12.5px] leading-relaxed text-faint">{site.footer.disclaimer}</p>
+      <p class="mt-3 text-[12.5px] text-faint">
+        {site.name} · <a class="text-faint hover:text-accent-strong" href={site.domain}>{site.domain.replace('https://', '')}</a>
+      </p>
+    </div>
+  </div>
+</footer>
