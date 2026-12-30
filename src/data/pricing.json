@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "asOf": "2026-12",
+    "source": "Incogni public pricing page, help center, and independent reviews",
+    "note": "USD. Snapshot of publicly listed prices; promotional first-year pricing is available at checkout. Verify current pricing before purchase."
+  },
+  "guarantee": "30-day money-back guarantee on every plan. No free trial; the guarantee requires an initial payment.",
+  "plans": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "blurb": "For one person starting out.",
+      "monthly": 15.98,
+      "yearly": 95.88,
+      "introYearly": 86.29,
+      "people": "1 person",
+      "features": [
+        "420+ data broker sites covered",
+        "Removal of up to 3 emails, 3 addresses & 3 phone numbers",
+        "Recurring removals",
+        "Track removals in the app (iOS & Android)",
+        "No custom removal requests"
+      ],
+      "evidenceStatus": "verified"
+    },
+    {
+      "id": "unlimited",
+      "name": "Unlimited",
+      "blurb": "Full flexibility with unlimited custom requests.",
+      "monthly": 29.98,
+      "yearly": 179.88,
+      "introYearly": 161.89,
+      "people": "1 person",
+      "featured": true,
+      "features": [
+        "Everything in Standard",
+        "Unlimited custom removal requests handled by privacy specialists",
+        "2,000+ additional sites reachable through custom requests",
+        "Identity-theft protection via Coveron: up to $1M insurance",
+        "24/7 support including live phone support"
+      ],
+      "evidenceStatus": "verified"
+    },
+    {
+      "id": "family",
+      "name": "Family",
+      "blurb": "For up to five people at one address.",
+      "monthly": null,
+      "yearly": 191.88,
+      "people": "Up to 5 people",
+      "features": [
+        "Covers you and 4 additional people",
+        "Automated removals from 420+ sites",
+        "Removal of multiple emails, addresses & phone numbers",
+        "Recurring removals",
+        "Billed annually only",
+        "Custom removals available on Family Unlimited"
+      ],
+      "evidenceStatus": "verified"
+    }
+  ]
+}

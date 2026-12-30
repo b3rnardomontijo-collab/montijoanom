@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "asOf": "2026-12",
+    "source": "Observable public layers and product behavior",
+    "note": "Logical model only. No private APIs, endpoints, or internal infrastructure are described or implied."
+  },
+  "layers": [
+    {
+      "id": "experience",
+      "title": "Client UI",
+      "items": ["Dashboard", "Progress", "Reports"],
+      "evidenceStatus": "verified"
+    },
+    {
+      "id": "authorization",
+      "title": "Authorization & consent",
+      "items": ["Identifiers", "Limited agent authority", "Jurisdiction rules"],
+      "evidenceStatus": "verified"
+    },
+    {
+      "id": "discovery",
+      "title": "Discovery & broker index",
+      "items": ["Broker registry", "Listing match", "Coverage path"],
+      "evidenceStatus": "inferred"
+    },
+    {
+      "id": "dispatch",
+      "title": "Request dispatch",
+      "items": ["Per-broker templates", "Email or form channel", "Human escalation"],
+      "evidenceStatus": "inferred"
+    },
+    {
+      "id": "verification",
+      "title": "Verification & recurrence",
+      "items": ["Re-scan", "Confirm removed", "Re-listing watch"],
+      "evidenceStatus": "inferred"
+    }
+  ]
+}

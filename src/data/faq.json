@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "asOf": "2026-12",
+    "source": "Public product flow, help center, and independent reviews",
+    "note": "Answers follow the Incogni model reconstructed on this site."
+  },
+  "faq": [
+    {
+      "id": "what-is-this",
+      "question": "What is montijoanom?",
+      "answer": "An independent, evidence-tagged reconstruction of the Incogni product surface, published as a design and engineering reference. It is not affiliated with Incogni, Surfshark, or DeleteMe, and figures on this site are a dated snapshot."
+    },
+    {
+      "id": "how-removal-works",
+      "question": "How does a removal actually happen?",
+      "answer": "You authorize limited agent authority, the broker registry is scanned for listings tied to your identifiers, and removal requests go out through each broker's required channel. A re-scan confirms whether the listing is gone before a removal is counted."
+    },
+    {
+      "id": "how-long",
+      "question": "How long does removal take?",
+      "answer": "First removals typically land in days, depending on how quickly a broker responds. A full sweep takes months. No service controls third-party response times, so there is no guaranteed timeline."
+    },
+    {
+      "id": "what-isnt-covered",
+      "question": "What is not covered?",
+      "answer": "Automated coverage is a finite registry of 420+ brokers, not the whole internet. Sites outside the registry, offline records, and private databases require a custom removal request on an Unlimited tier or remain out of scope."
+    },
+    {
+      "id": "will-data-come-back",
+      "question": "Will my data come back?",
+      "answer": "Possibly. Brokers re-list from new sources, which is why removals recur on a cycle commonly cited around every 60–90 days. Re-checks reopen a request automatically when a listing reappears."
+    },
+    {
+      "id": "plans-and-refunds",
+      "question": "What do plans cost and is there a refund?",
+      "answer": "Standard starts at $15.98/month or $95.88/year; Unlimited adds unlimited custom removals at $29.98/month or $179.88/year; Family covers up to five people at $191.88/year. Every plan carries a 30-day money-back guarantee and there is no free trial."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "asOf": "2026-12",
+    "source": "Public product pages, help center, and independent reviews",
+    "note": "Figures are a December 2026 snapshot and change over time. Card fill bars are illustrative UI, not vendor metrics."
+  },
+  "metrics": [
+    {
+      "id": "brokers",
+      "label": "Brokers covered",
+      "value": "420+",
+      "note": "Automated removals on Standard. Up to 3 emails, 3 addresses, and 3 phone numbers.",
+      "evidenceStatus": "company_claim",
+      "asOf": "2026",
+      "accent": "indigo",
+      "progress": 0.84
+    },
+    {
+      "id": "automation",
+      "label": "Automation level",
+      "value": "High",
+      "note": "Hands-off pipeline. Humans enter only at Custom Removals.",
+      "evidenceStatus": "inferred",
+      "asOf": "2026",
+      "accent": "violet",
+      "progress": 0.78
+    },
+    {
+      "id": "time",
+      "label": "Time to first removal",
+      "value": "Days",
+      "note": "First removals land in days; a full sweep takes months. No published SLA.",
+      "evidenceStatus": "inferred",
+      "asOf": "2026",
+      "accent": "indigo",
+      "progress": 0.42
+    },
+    {
+      "id": "custom",
+      "label": "Custom reach",
+      "value": "Unlimited",
+      "note": "Custom requests on Unlimited tiers. 3,000+ sites claimed this way.",
+      "evidenceStatus": "verified",
+      "asOf": "2026",
+      "accent": "violet",
+      "progress": 1
+    }
+  ]
+}

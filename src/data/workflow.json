@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "asOf": "2026-12",
+    "source": "Public product flow, help center articles, and independent reviews",
+    "note": "Logical user flow reconstructed from public behavior. Step badges show representative request states."
+  },
+  "steps": [
+    {
+      "id": "onboarding",
+      "index": "01",
+      "title": "Onboarding",
+      "summary": "Name, emails, addresses, and phones in one short form.",
+      "detail": "You provide the identifiers brokers use to list you. Consent is captured in the same step, and the form keeps to identity only — everything else is deferred.",
+      "timing": "~3 minutes",
+      "badge": "Identifiers saved",
+      "evidence": "inferred"
+    },
+    {
+      "id": "authorization",
+      "index": "02",
+      "title": "Authorization",
+      "summary": "Limited agent authority, in plain language, one document.",
+      "detail": "Removal requests must come from you or an authorized agent. You grant limited power of attorney or equivalent authority; the legal form varies by jurisdiction.",
+      "timing": "1 document",
+      "badge": "Authority granted",
+      "evidence": "verified"
+    },
+    {
+      "id": "discovery",
+      "index": "03",
+      "title": "Discovery",
+      "summary": "The broker registry is scanned for listings tied to your identifiers.",
+      "detail": "Each listing found becomes a case with a broker, a category, and a coverage path: automated or custom. Listings outside the registry are not discovered automatically.",
+      "timing": "First scan in days",
+      "badge": "Listings found",
+      "evidence": "inferred"
+    },
+    {
+      "id": "request-engine",
+      "index": "04",
+      "title": "Request engine",
+      "summary": "Opt-out requests leave through each broker's required channel.",
+      "detail": "Requests are templated per broker and sent by email or web form as that broker requires. Status moves Queued → Sent → Awaiting reply. Exceptions go to human specialists on custom-removal tiers.",
+      "timing": "Ongoing",
+      "badge": "Requests queued",
+      "evidence": "verified"
+    },
+    {
+      "id": "verification",
+      "index": "05",
+      "title": "Verification",
+      "summary": "A re-scan confirms the listing is gone. Unresolved requests retry.",
+      "detail": "Removal is only counted once the listing no longer appears. Requests that go unanswered are followed up or escalated rather than reported as done.",
+      "timing": "Days to months",
+      "badge": "Removal confirmed",
+      "evidence": "inferred"
+    },
+    {
+      "id": "recurrence",
+      "index": "06",
+      "title": "Recurrence loop",
+      "summary": "Brokers re-list. The cycle restarts on a timer.",
+      "detail": "Recurring removals exist because data reappears. Re-checks are commonly cited around every 60–90 days; a re-listing opens a fresh request without new input from you.",
+      "timing": "~60–90 days",
+      "badge": "Re-listing watch",
+      "evidence": "verified"
+    }
+  ]
+}

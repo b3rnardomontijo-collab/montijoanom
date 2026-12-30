@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "asOf": "2026-12",
+    "source": "Vendor pricing and help pages, independent reviews",
+    "note": "Side-by-side models as observed publicly. Coverage counts and prices drift; verify at checkout."
+  },
+  "sides": [
+    {
+      "id": "incogni",
+      "title": "Incogni model",
+      "kicker": "Automation-first + predictive",
+      "summary": "A quiet autopilot with a live dashboard. Authorize once; automated registry-wide removals and recurring checks run on a cycle, with specialists added for custom removals on higher tiers.",
+      "points": [
+        { "label": "Coverage", "value": "420+ automated brokers; 3,000+ sites via custom requests", "evidenceStatus": "company_claim" },
+        { "label": "Human layer", "value": "Specialists only for Custom Removals", "evidenceStatus": "verified" },
+        { "label": "Cadence", "value": "Recurring removals on a ~60–90 day cycle", "evidenceStatus": "verified" },
+        { "label": "Entry price", "value": "$7.19/mo first-year annual, then $95.88/yr", "evidenceStatus": "verified" }
+      ]
+    },
+    {
+      "id": "deleteme",
+      "title": "DeleteMe model",
+      "kicker": "Human-assisted + scan-first",
+      "summary": "A service with a named human behind it. A scan shows findings first; automated opt-outs run alongside advisors who handle edge cases, with quarterly reports as the trust anchor.",
+      "points": [
+        { "label": "Coverage", "value": "750–986 brokers claimed; reviewers estimate a ~100+ automated core", "evidenceStatus": "company_claim" },
+        { "label": "Human layer", "value": "Privacy advisors on every plan", "evidenceStatus": "verified" },
+        { "label": "Cadence", "value": "Quarterly re-checks and privacy reports", "evidenceStatus": "verified" },
+        { "label": "Entry price", "value": "$129/yr solo; couples ~$240; families ~$300", "evidenceStatus": "company_claim" }
+      ]
+    }
+  ],
+  "matrix": [
+    { "id": "core-model", "label": "Core model", "incogni": "Automated registry-wide removals; discovery from your identifiers after authorization", "incogniEvidence": "inferred", "deleteme": "Scan first, then removal; advisors handle edge cases", "deletemeEvidence": "verified" },
+    { "id": "human-layer", "label": "Human layer", "incogni": "Specialists only for Custom Removals; weekly dedicated specialist on Concierge", "incogniEvidence": "verified", "deleteme": "Privacy advisors as a headline feature; email, chat, phone support on all plans", "deletemeEvidence": "verified" },
+    { "id": "family-pricing", "label": "Family pricing", "incogni": "Family plan covers 4 extra people at $191.88/yr; Family Unlimited adds custom removals", "incogniEvidence": "verified", "deleteme": "Couples $239.90/yr; families $299.90/yr", "deletemeEvidence": "verified" },
+    { "id": "extras", "label": "Extras", "incogni": "Identity-theft insurance via Coveron, up to $1M, on Unlimited", "incogniEvidence": "company_claim", "deleteme": "Email and phone masking tools; unlimited aliases handled", "deletemeEvidence": "verified" },
+    { "id": "trial", "label": "Trial policy", "incogni": "No free trial; 30-day money-back requires initial payment", "incogniEvidence": "verified", "deleteme": "100% satisfaction guarantee", "deletemeEvidence": "company_claim" },
+    { "id": "reporting", "label": "Reporting", "incogni": "Detailed dashboard request tracking; iOS and Android app", "incogniEvidence": "verified", "deleteme": "Detailed removal reports and quarterly privacy reports", "deletemeEvidence": "verified" }
+  ]
+}

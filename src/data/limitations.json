@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "asOf": "2026-12",
+    "source": "Help center, independent reviews, and observable product limits",
+    "note": "Calm, factual disclosures. Tags follow the evidence legend."
+  },
+  "limitations": [
+    {
+      "id": "registry-not-internet",
+      "title": "Coverage is a registry, not the internet",
+      "body": "420+ automated brokers is not everywhere. Many listed sites are custom-only and are not discovered automatically; a gap exists between automated coverage and total claimed reach.",
+      "evidenceStatus": "verified"
+    },
+    {
+      "id": "not-discovered",
+      "title": "What has not been found cannot be erased",
+      "body": "Listings on brokers outside the registry, and data held offline or in private record systems, sit outside automated discovery.",
+      "evidenceStatus": "inferred"
+    },
+    {
+      "id": "re-listing",
+      "title": "Removal is not permanent",
+      "body": "Brokers re-list from fresh data sources. The recurrence loop exists because the problem recurs; between checks, exposure can return.",
+      "evidenceStatus": "verified"
+    },
+    {
+      "id": "plan-gating",
+      "title": "Custom reach depends on your plan",
+      "body": "Standard includes automated removals only. Unlimited custom removal requests begin at Unlimited and above, and are handled by specialists.",
+      "evidenceStatus": "verified"
+    },
+    {
+      "id": "broker-timelines",
+      "title": "Timelines belong to brokers",
+      "body": "No service controls how fast a third party answers. First removals may land in days, while a full sweep takes months; there is no published SLA.",
+      "evidenceStatus": "inferred"
+    },
+    {
+      "id": "authorization",
+      "title": "Authorization is real authority",
+      "body": "Requests require limited agent authority over your data. Read the authorization document before signing; the legal form varies by jurisdiction.",
+      "evidenceStatus": "verified"
+    },
+    {
+      "id": "numbers-drift",
+      "title": "Numbers drift",
+      "body": "Coverage counts, tier names, and prices change over time. Every figure on this site is a dated snapshot and is tagged with its evidence status.",
+      "evidenceStatus": "verified"
+    }
+  ]
+}
