@@ -1,0 +1,170 @@
+---
+import type { ArchitectureLayer } from '@/lib/types';
+import { EVIDENCE_MARK } from '@/lib/labels';
+
+interface Props {
+  layers: ArchitectureLayer[];
+  /** Feedback labels for the connectors, ordered top → bottom. */
+  connectors?: string[];
+}
+
+const {
+  layers,
+  connectors = [
+    'status, progress, reports',
+    'confirmed listings become your case',
+    'request outcomes update the registry view',
+    're-listing opens a new request',
+  ],
+} = Astro.props;
+
+const NODE_X = 120;
+const NODE_W = 640;
+const NODE_H = 72;
+const TOP = 20;
+const STEP = 112;
+const CENTER_X = 440;
+const WIDTH = 880;
+
+const markColor: Record<string, string> = {
+  verified: '#12a150',
+  company_claim: '#b45309',
+  inferred: '#7c3aed',
+};
+
+const nodes = layers.map((layer, index) => ({
+  ...layer,
+  index,
+  y: TOP + index * STEP,
+}));
+
+const links = nodes.slice(0, -1).map((upper, index) => {
+  const lower = nodes[index + 1];
+  return {
+    id: `link-${upper.id}-${lower.id}`,
+    label: connectors[index] ?? '',
+    fromY: lower.y,
+    toY: upper.y + NODE_H + 10,
+    labelY: lower.y - 20,
+  };
+});
+
+const height = TOP + (nodes.length - 1) * STEP + NODE_H + 24;
+const summary = layers.map((layer) => `${layer.title}: ${layer.items.join(', ')}`).join('. ');
+---
+
+<div class="card overflow-x-auto p-3 sm:p-5" data-reveal>
+  <svg
+    class="arch-svg"
+    viewBox={`0 0 ${WIDTH} ${height}`}
+    role="img"
+    aria-labelledby="arch-title arch-desc"
+    style="min-width: 720px"
+  >
+    <title id="arch-title">Logical architecture of the removal service</title>
+    <desc id="arch-desc">{summary}. Arrows show the return path from verification upward.</desc>
+
+    <defs>
+      <marker id="arch-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M1.5 1.5 7.5 5l-6 3.5" fill="none" stroke="#9aa1ae" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+
+    {
+      links.map((link) => (
+        <g class="arch-link">
+          <line
+            class="connector-line"
+            x1={CENTER_X}
+            y1={link.fromY}
+            x2={CENTER_X}
+            y2={link.toY}
+            stroke="#c4c9d4"
+            stroke-width="1.5"
+            marker-end="url(#arch-arrow)"
+          />
+          <text class="connector-label" x={CENTER_X + 16} y={link.labelY}>
+            {link.label}
+          </text>
+        </g>
+      ))
+    }
+
+    {
+      nodes.map((node) => (
+        <g class="arch-node" tabindex="0" role="group" aria-label={`${node.title}: ${node.items.join(', ')}`}>
+          <text class="node-index" x={NODE_X - 24} y={node.y + 42} text-anchor="end">
+            {String(node.index + 1).padStart(2, '0')}
+          </text>
+          <rect x={NODE_X} y={node.y} width={NODE_W} height={NODE_H} rx="14" fill="#ffffff" stroke="#e6e8ee" stroke-width="1.2" />
+          <text class="node-title" x={NODE_X + 28} y={node.y + 30}>
+            {node.title}
+          </text>
+          <text class="node-items" x={NODE_X + 28} y={node.y + 51}>
+            {node.items.join('  ·  ')}
+          </text>
+          <circle cx={NODE_X + NODE_W - 32} cy={node.y + NODE_H / 2} r="9" fill={markColor[node.evidenceStatus] ?? '#9aa1ae'} />
+          <text class="node-mark" x={NODE_X + NODE_W - 32} y={node.y + NODE_H / 2 + 3.5} text-anchor="middle">
+            {EVIDENCE_MARK[node.evidenceStatus]}
+          </text>
+        </g>
+      ))
+    }
+  </svg>
+</div>
+
+<style>
+  .arch-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .node-title {
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    fill: var(--ink);
+  }
+
+  .node-items {
+    font-family: var(--font);
+    font-size: 12.5px;
+    fill: var(--ink-2);
+  }
+
+  .node-index {
+    font-family: var(--mono);
+    font-size: 11px;
+    fill: var(--ink-3);
+  }
+
+  .node-mark {
+    font-family: var(--font);
+    font-size: 10px;
+    font-weight: 700;
+    fill: #ffffff;
+  }
+
+  .connector-label {
+    font-family: var(--font);
+    font-size: 11.5px;
+    fill: var(--ink-3);
+  }
+
+  .arch-node {
+    cursor: default;
+    outline: none;
+  }
+
+  .arch-node rect {
+    transition: stroke var(--dur-micro) var(--ease-standard), filter var(--dur-micro) var(--ease-standard);
+  }
+
+  .arch-node:hover rect,
+  .arch-node:focus-visible rect {
+    stroke: var(--indigo);
+    filter: drop-shadow(0 4px 10px rgba(79, 70, 229, 0.14));
+  }
+</style>

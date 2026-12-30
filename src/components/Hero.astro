@@ -1,0 +1,157 @@
+---
+import { site } from '@/config/site';
+
+const proof = [
+  '420+ brokers covered',
+  'Recurring removals',
+  '30-day money-back guarantee',
+  'Custom requests on Unlimited',
+];
+---
+
+<section class="relative overflow-hidden" aria-labelledby="hero-title">
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="container-x grid gap-14 pt-14 pb-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 lg:pt-24 lg:pb-20">
+    <div class="max-w-[640px]">
+      <p class="micro mb-4" data-reveal>Data broker removals <span class="sep">/</span> Evidence-tagged</p>
+      <h1 class="display mb-5" id="hero-title" data-reveal>Your data,<br />quietly withdrawn.</h1>
+      <p class="mb-8 max-w-[54ch] text-lg leading-relaxed text-muted" data-reveal>
+        Authorize once. Discovery finds the brokers that list you, removal requests go out on your behalf, and a
+        calm dashboard shows what changed — and what is still pending.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3" data-reveal>
+        <a class="btn btn-primary" href={site.primaryCta.href}>{site.primaryCta.label}</a>
+        <a class="btn btn-quiet" href="#how-it-works">See how it works</a>
+      </div>
+
+      <ul class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-muted" data-reveal>
+        {
+          proof.map((item) => (
+            <li class="flex items-center gap-2">
+              <span class="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Product preview frame -->
+    <div data-reveal style="--reveal-delay: 0.15s">
+      <div class="preview-window card p-0" aria-label="Preview of the protection dashboard" role="figure">
+        <div class="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+          <div class="flex items-center gap-2.5">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="text-sm font-semibold tracking-[-0.01em]">Protection overview</span>
+          </div>
+          <span class="chip chip-success">
+            <span class="dot" aria-hidden="true"></span>
+            Monitoring active
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-4 p-5">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="mini-card">
+              <p class="micro">Brokers covered</p>
+              <p class="mini-value">420<span class="text-accent">+</span></p>
+              <div class="progress" aria-hidden="true">
+                <span class="progress-bar" data-fill-bar data-fill="84%" style="--fill-delay: 0.15s"></span>
+              </div>
+            </div>
+            <div class="mini-card">
+              <p class="micro">Removed · demo</p>
+              <p class="mini-value">
+                10 <span class="text-[13px] font-medium text-faint">of 24</span>
+              </p>
+              <div class="progress" aria-hidden="true">
+                <span class="progress-bar" data-fill-bar data-fill="42%" style="--fill-delay: 0.3s"></span>
+              </div>
+            </div>
+          </div>
+
+          <ul class="flex flex-col">
+            <li class="preview-row flex items-center justify-between gap-3">
+              <span class="flex items-center gap-2.5 text-sm text-ink">
+                <span class="dot" aria-hidden="true"></span>
+                Discovery
+              </span>
+              <span class="text-[13px] text-muted">24 listings found</span>
+            </li>
+            <li class="preview-row flex items-center justify-between gap-3">
+              <span class="flex items-center gap-2.5 text-sm text-ink">
+                <span class="dot dot-warn" aria-hidden="true"></span>
+                Request engine
+              </span>
+              <span class="text-[13px] text-muted">6 awaiting reply</span>
+            </li>
+            <li class="preview-row flex items-center justify-between gap-3">
+              <span class="flex items-center gap-2.5 text-sm text-ink">
+                <span class="dot !bg-accent" aria-hidden="true"></span>
+                Verification
+              </span>
+              <span class="text-[13px] text-muted">10 confirmed removed</span>
+            </li>
+          </ul>
+
+          <p class="text-[11.5px] text-faint">Demo data · figures follow public evidence and dated snapshots.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-glow {
+    position: absolute;
+    inset: -20% -10% auto auto;
+    width: 720px;
+    height: 720px;
+    max-width: 90vw;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(124, 58, 237, 0.08), rgba(79, 70, 229, 0.04) 45%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .preview-window {
+    max-width: 520px;
+    margin-left: auto;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .mini-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg);
+  }
+
+  .mini-value {
+    font-size: 28px;
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .preview-row {
+    padding: 11px 2px;
+    border-top: 1px solid var(--border);
+  }
+
+  .preview-row:first-child {
+    border-top: 0;
+  }
+
+  @media (max-width: 1023px) {
+    .preview-window {
+      margin-inline: auto;
+    }
+  }
+</style>

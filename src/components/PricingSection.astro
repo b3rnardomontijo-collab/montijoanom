@@ -1,0 +1,172 @@
+---
+import type { PricingFile } from '@/lib/types';
+import { formatUSD2 } from '@/lib/format';
+
+interface Props {
+  pricing: PricingFile;
+}
+
+const { pricing } = Astro.props;
+const { plans, guarantee } = pricing;
+---
+
+<section class="section-y" id="pricing" aria-labelledby="pricing-title">
+  <div class="container-x" data-pricing>
+    <div class="mb-10 flex flex-col gap-7 md:flex-row md:items-end md:justify-between" data-reveal>
+      <div class="max-w-[620px]">
+        <p class="micro mb-3">Pricing</p>
+        <h2 class="h2 mb-4" id="pricing-title">One subscription. No sales pressure.</h2>
+        <p class="text-[17px] leading-relaxed text-muted">
+          Every plan includes automated removals, recurring re-checks, and the 30-day money-back guarantee.
+        </p>
+      </div>
+
+      <div class="billing-toggle" role="group" aria-label="Billing period" data-billing-toggle>
+        <span class="billing-thumb" aria-hidden="true" data-billing-thumb style="transform: translateX(100%)"></span>
+        <button class="billing-btn" type="button" data-billing="monthly" aria-pressed="false">Monthly</button>
+        <button class="billing-btn is-active" type="button" data-billing="annual" aria-pressed="true">
+          Annual <span class="billing-save">Save up to 55%</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid items-stretch gap-6 lg:grid-cols-3" data-stagger>
+      {
+        plans.map((plan) => {
+          const perMonth = formatUSD2(plan.yearly / 12);
+          const sub = plan.introYearly
+            ? `≈ ${perMonth}/mo · first year ${formatUSD2(plan.introYearly)}`
+            : `≈ ${perMonth}/mo · billed annually`;
+          return (
+            <article
+              class:list={['plan-card card card-interactive accent-top flex flex-col p-7', plan.featured && 'accent-violet']}
+              data-reveal
+              data-plan={plan.id}
+              data-monthly={plan.monthly ?? ''}
+              data-yearly={plan.yearly}
+              data-intro={plan.introYearly ?? ''}
+            >
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="h3">{plan.name}</h3>
+                {plan.featured && <span class="chip chip-violet">Most complete</span>}
+              </div>
+              <p class="mt-1 text-[13.5px] text-muted">{plan.blurb}</p>
+
+              <div class="mt-6 flex items-baseline gap-1.5">
+                <span class="plan-price text-[34px] font-semibold tracking-[-0.03em]" data-plan-price>
+                  {formatUSD2(plan.yearly)}
+                </span>
+                <span class="text-[13.5px] text-muted" data-plan-unit>
+                  /year
+                </span>
+              </div>
+              <p class="mt-1 min-h-[20px] text-[13px] text-muted" data-plan-sub>
+                {sub}
+              </p>
+
+              <p class="mt-5 border-t border-line pt-5 text-[13px] font-medium text-ink">{plan.people}</p>
+
+              <ul class="mt-4 flex flex-col gap-2.5">
+                {plan.features.map((feature) => (
+                  <li class="plan-feature flex items-start gap-2.5 text-sm leading-snug text-muted">
+                    <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="m3.5 8.5 3 3 6-7" stroke="var(--indigo)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <a class:list={['btn btn-block mt-7', plan.featured ? 'btn-primary' : 'btn-quiet']} href="/dashboard" style="margin-top: auto">
+                Open the dashboard
+              </a>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <p class="mt-6 text-[13px] leading-relaxed text-muted" data-reveal>
+      {guarantee} Prices are a December 2026 snapshot; verify current pricing before purchase.
+    </p>
+  </div>
+</section>
+
+<style>
+  .billing-toggle {
+    position: relative;
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+  }
+
+  .billing-thumb {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    bottom: 4px;
+    width: calc(50% - 4px);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: var(--shadow-xs);
+    transition: transform var(--dur-toggle) linear;
+  }
+
+  .billing-btn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    white-space: nowrap;
+    transition: color var(--dur-micro) var(--ease-standard);
+  }
+
+  .billing-btn.is-active {
+    color: var(--ink);
+  }
+
+  .billing-save {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--success-soft);
+    color: var(--success);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .plan-price {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .plan-card .btn {
+    margin-top: auto;
+  }
+
+  .plan-feature span {
+    display: block;
+  }
+
+  @media (max-width: 640px) {
+    .billing-toggle {
+      width: 100%;
+    }
+
+    .billing-save {
+      display: none;
+    }
+  }
+</style>
