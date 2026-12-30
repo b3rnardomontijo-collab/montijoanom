@@ -20,6 +20,7 @@ const { name } = site;
     </nav>
 
     <div class="flex shrink-0 items-center gap-2">
+      <a class="nav-link hidden lg:inline-flex" href="/account">Account</a>
       <a class="btn btn-primary btn-sm" href={site.primaryCta.href}>{site.primaryCta.label}</a>
       <button
         class="icon-btn md:hidden"
@@ -45,6 +46,7 @@ const { name } = site;
           </a>
         ))
       }
+      <a class="nav-link" href="/account" data-mobile-link>Removal workspace</a>
     </nav>
   </div>
 </header>

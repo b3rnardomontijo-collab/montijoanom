@@ -81,6 +81,7 @@ export const site: SiteConfig = {
           { label: 'Coverage', href: '/#coverage' },
           { label: 'Pricing', href: '/#pricing' },
           { label: 'Dashboard', href: '/dashboard' },
+          { label: 'Removal workspace', href: '/account' },
         ],
       },
       {
